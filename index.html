@@ -45,6 +45,21 @@ li { margin-bottom: 7px; font-size: 14.5px; color: #dbe7e0; }
 .pill { display: inline-block; background: rgba(157, 232, 186, 0.14); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
 .warn { border-color: rgba(255, 156, 148, 0.45); background: rgba(255, 156, 148, 0.08); }
 .warn h2 { color: var(--danger); }
+.del-form { display: grid; gap: 10px; margin-top: 12px; }
+.del-form label { font-size: 13.5px; color: var(--muted); display: grid; gap: 5px; font-weight: 600; }
+.del-form input[type="email"], .del-form input[type="text"], .del-form select {
+  width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; font-size: 14.5px; font-family: inherit;
+}
+.del-form .chk { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: var(--text); font-weight: 500; cursor: pointer; }
+.del-form .chk input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); }
+.del-btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.del-btn {
+  background: var(--accent); color: #0b1612; border: 0; border-radius: 10px; padding: 10px 16px;
+  font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.del-btn.secondary { background: var(--panel-alt); color: var(--accent); border: 1px solid var(--border); }
+.del-status { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: rgba(157, 232, 186, 0.12); color: var(--accent); font-size: 13.5px; display: none; }
 a { color: var(--accent); }
 code { background: rgba(255, 255, 255, 0.07); padding: 1px 5px; border-radius: 5px; font-size: 13px; }
 footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
@@ -114,7 +129,57 @@ footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border
         document.getElementById('app').innerHTML = DATA.content[locale] || DATA.content.en;
         renderedLocale = locale;
       }
+      if (typeof window.__wireDeleteForm === 'function') window.__wireDeleteForm();
     }
+    window.__wireDeleteForm = function() {
+      const form = document.getElementById('webDeleteForm');
+      if (!form || form.dataset.wired === '1') return;
+      form.dataset.wired = '1';
+      const emailEl = document.getElementById('delEmail');
+      const providerEl = document.getElementById('delProvider');
+      const nickEl = document.getElementById('delNick');
+      const confirmEl = document.getElementById('delConfirm');
+      const statusEl = document.getElementById('delStatus');
+      const copyBtn = document.getElementById('delCopyBtn');
+      const buildSummary = () => {
+        const email = (emailEl.value || '').trim();
+        const provider = providerEl.value || 'Google';
+        const nick = (nickEl.value || '').trim() || '(none)';
+        const ref = 'DEL-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        return {
+          ref,
+          email,
+          subject: '[Reps Remain] Account Deletion Request (' + ref + ')',
+          body: 'Reference: ' + ref + '\nLinked Email: ' + email + '\nSign-In Provider: ' + provider + '\nNickname: ' + nick + '\nConfirmation: Please permanently delete my Reps Remain cloud account and all associated server data.\n',
+        };
+      };
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (!emailEl.checkValidity() || !confirmEl.checked) {
+          form.reportValidity();
+          return;
+        }
+        const req = buildSummary();
+        statusEl.style.display = 'block';
+        statusEl.textContent = (form.dataset.readyMsg || 'Request prepared:') + ' ' + req.ref + ' (' + DATA.supportEmail + ')';
+        location.href = 'mailto:' + DATA.supportEmail + '?subject=' + encodeURIComponent(req.subject) + '&body=' + encodeURIComponent(req.body);
+      });
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          if (!emailEl.checkValidity() || !confirmEl.checked) {
+            form.reportValidity();
+            return;
+          }
+          const req = buildSummary();
+          const full = 'To: ' + DATA.supportEmail + '\nSubject: ' + req.subject + '\n\n' + req.body;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(full).catch(() => {});
+          }
+          statusEl.style.display = 'block';
+          statusEl.textContent = (form.dataset.copiedMsg || 'Copied deletion request:') + ' ' + req.ref;
+        });
+      }
+    };
     document.getElementById('langSelect').addEventListener('change', e => {
       const next = e.target.value;
       const url = new URL(location.href);
