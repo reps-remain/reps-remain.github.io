@@ -87,7 +87,12 @@ footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border
       document.documentElement.lang = locale;
       document.title = (DATA.titles[locale] || DATA.titles.en) + ' — ' + meta.brand;
       document.getElementById('brand').textContent = meta.brand;
+      document.getElementById('brand').setAttribute('href', './index.html?lang=' + encodeURIComponent(locale));
       document.getElementById('footerBrand').textContent = meta.brand + ' · ' + DATA.supportEmail;
+      document.querySelectorAll('footer a').forEach(a => {
+        const base = a.getAttribute('href').split('?')[0];
+        if (base.endsWith('.html')) a.setAttribute('href', base + '?lang=' + encodeURIComponent(locale));
+      });
       document.getElementById('langSelect').value = locale;
       document.getElementById('app').innerHTML = DATA.content[locale] || DATA.content.en;
     }
