@@ -148,7 +148,7 @@ footer a:hover { text-decoration: underline; }
       <a class="brand" id="brand" href="../index.html">Reps Remain</a>
       <select id="langSelect" aria-label="Language">
         <option value="ko">한국어</option>
-        <option value="en">English</option>
+        <option value="en" selected>English</option>
         <option value="ja">日本語</option>
         <option value="zh-Hant">繁體中文</option>
         <option value="zh-Hans">简体中文</option>
@@ -161,7 +161,18 @@ footer a:hover { text-decoration: underline; }
       </select>
     </header>
 
-    <main class="hero" id="app"></main>
+    <main class="hero" id="app">
+      <img class="app-icon" src="../icon.png" alt="Reps Remain" width="88" height="88" />
+      <span class="pill">Workout Log &amp; Pixel Mini-Gym</span>
+      <h1>Work out together on Reps Remain!</h1>
+      <p class="subtitle">Track your real workouts, grow your own pixel Mini-Gym, visit friends, and share routines.</p>
+      <div class="status-box">Launching soon on the App Store and Google Play!</div>
+      <div class="actions">
+        <span class="store-btn soon">🍎 Download on the App Store <span class="badge">Coming Soon</span></span>
+        <span class="store-btn soon">🤖 Get it on Google Play <span class="badge">Coming Soon</span></span>
+      </div>
+      <p class="tip">After installing, open Mini-Gym → Friends and search your friend’s nickname to connect.</p>
+    </main>
 
     <footer>
       <a href="../index.html">Support</a> ·
@@ -353,6 +364,11 @@ footer a:hover { text-decoration: underline; }
       document.documentElement.lang = locale;
       document.title = c.brand;
       document.getElementById('brand').textContent = c.brand;
+      document.getElementById('brand').setAttribute('href', '../index.html?lang=' + encodeURIComponent(locale));
+      document.querySelectorAll('footer a').forEach(a => {
+        const base = a.getAttribute('href').split('?')[0];
+        if (base.endsWith('.html')) a.setAttribute('href', base + '?lang=' + encodeURIComponent(locale));
+      });
       document.getElementById('langSelect').value = locale;
 
       const iosBtn = STORE_CONFIG.iosLive
