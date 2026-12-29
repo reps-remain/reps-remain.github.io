@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms of Service — Reps Remain</title>
+  <style>
+:root {
+  --bg: #0f1916;
+  --panel: #16241f;
+  --panel-alt: #1d2f29;
+  --border: #2a4239;
+  --text: #eef4ef;
+  --muted: #9eb3a8;
+  --accent: #9de8ba;
+  --gold: #f5be3a;
+  --danger: #ff9c94;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 780px; margin: 0 auto; padding: 32px 20px 72px; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+.brand { font-size: 18px; font-weight: 800; color: var(--accent); text-decoration: none; letter-spacing: -0.2px; }
+select { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
+h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; letter-spacing: -0.4px; }
+.meta { color: var(--muted); font-size: 13.5px; margin-bottom: 24px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 16px; }
+h2 { font-size: 17px; color: var(--accent); margin: 0 0 10px; }
+p { margin: 0 0 12px; color: var(--text); font-size: 15px; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 8px 0 0; padding-left: 20px; }
+li { margin-bottom: 7px; font-size: 14.5px; color: #dbe7e0; }
+.nav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 18px; }
+.nav-card { display: block; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; text-decoration: none; color: var(--text); transition: border-color 0.15s, background 0.15s; }
+.nav-card:hover { border-color: var(--accent); background: var(--panel-alt); }
+.nav-card strong { display: block; font-size: 16px; color: var(--accent); margin-bottom: 4px; }
+.nav-card span { font-size: 13.5px; color: var(--muted); }
+.pill { display: inline-block; background: rgba(157, 232, 186, 0.14); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+.warn { border-color: rgba(255, 156, 148, 0.45); background: rgba(255, 156, 148, 0.08); }
+.warn h2 { color: var(--danger); }
+a { color: var(--accent); }
+footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" id="brand" href="./index.html">Reps Remain</a>
+      <select id="langSelect" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="id">Bahasa Indonesia</option></select>
+    </header>
+    <main id="app"></main>
+    <footer>
+      <span id="footerBrand">Reps Remain</span>
+      <span><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./delete-account.html">Account Deletion</a></span>
+    </footer>
+  </div>
+  <script>
+    const DATA = {"locales":[{"code":"ko","label":"한국어","brand":"운동은 남는다 (Reps Remain)"},{"code":"en","label":"English","brand":"Reps Remain"},{"code":"ja","label":"日本語","brand":"筋トレは残る (Reps Remain)"},{"code":"zh-Hant","label":"繁體中文","brand":"訓練會留下 (Reps Remain)"},{"code":"zh-Hans","label":"简体中文","brand":"训练会留下 (Reps Remain)"},{"code":"es","label":"Español","brand":"Reps Remain"},{"code":"pt","label":"Português","brand":"Reps Remain"},{"code":"de","label":"Deutsch","brand":"Reps Remain"},{"code":"fr","label":"Français","brand":"Reps Remain"},{"code":"it","label":"Italiano","brand":"Reps Remain"},{"code":"id","label":"Bahasa Indonesia","brand":"Reps Remain"}],"titles":{"ko":"이용약관","en":"Terms of Service","ja":"利用規約","zh-Hant":"服務條款","zh-Hans":"服务条款","es":"Términos de servicio","pt":"Termos de Uso","de":"Nutzungsbedingungen","fr":"Conditions d’utilisation","it":"Termini di servizio","id":"Ketentuan Layanan"},"content":{"ko":"\n      <span class=\"pill\">시행일: 2026-12-28</span>\n      <h1>이용약관</h1>\n      <p class=\"meta\">운동은 남는다(Reps Remain) 서비스 이용 기준을 안내합니다.</p>\n      <div class=\"card\"><h2>1. 서비스 성격</h2><p>본 앱은 개인의 근력·유산소 운동 기록 관리, 루틴 구성, 미니짐 수집을 돕는 피트니스 기록 도구입니다.</p></div><div class=\"card\"><h2>2. 건강 정보 면책</h2><p>앱에 표시되는 FFMI, BMI, 예상 1RM 및 운동 통계는 일반 참고용이며 의학적 진단·처방·치료를 대체하지 않습니다.</p></div><div class=\"card\"><h2>3. 공정한 이용 및 가상 보상</h2><p>운동 열쇠, 락커 장비·의상, 레벨은 앱 내 성취 요소로 현금 가치나 양도성이 없으며, 비정상적인 변조 시 서버 검증에 의해 제한될 수 있습니다.</p></div><div class=\"card\"><h2>4. 데이터 관리</h2><p>게스트 모드 데이터는 기기 내부에만 저장되므로 기기 변경 전 클라우드 계정 연동 또는 암호화 백업을 권장합니다.</p></div>\n      <div class=\"card\"><p><a href=\"mailto:hancremain@gmail.com\">hancremain@gmail.com</a></p></div>\n    ","en":"\n      <span class=\"pill\">Effective: 2026-12-28</span>\n      <h1>Terms of Service</h1>\n      <p class=\"meta\">These terms govern your use of Reps Remain.</p>\n      <div class=\"card\"><h2>1. Purpose</h2><p>Reps Remain is a personal workout tracker, routine manager, and Mini-Gym habit companion.</p></div><div class=\"card\"><h2>2. Health Disclaimer</h2><p>FFMI, BMI, estimated 1RM, and training analytics are for informational reference only and do not constitute medical advice, diagnosis, or treatment.</p></div><div class=\"card\"><h2>3. Fair Use & Virtual Rewards</h2><p>Workout keys, locker equipment, outfits, and levels are virtual progression items with no monetary value and are subject to server-side integrity validation.</p></div><div class=\"card\"><h2>4. Data Responsibility</h2><p>In Guest Mode, data resides solely on your device. Link a cloud account or export an encrypted backup before changing devices or uninstalling.</p></div>\n      <div class=\"card\"><p><a href=\"mailto:hancremain@gmail.com\">hancremain@gmail.com</a></p></div>\n    ","ja":"\n      <span class=\"pill\">発効日: 2026-12-28</span>\n      <h1>利用規約</h1>\n      <div class=\"card\"><p>本アプリは個人のトレーニング記録ツールです。FFMI・BMI等の数値は一般的な参考情報であり医療診断の代替にはなりません。アプリ内の鍵・装備・レベルに金銭的価値はなく、不正操作はサーバー検証により制限されます。</p><p><a href=\"mailto:hancremain@gmail.com\">hancremain@gmail.com</a></p></div>\n    ","zh-Hant":"\n      <span class=\"pill\">生效日期: 2026-12-28</span>\n      <h1>服務條款</h1>\n      <div class=\"card\"><p>本 App 為個人訓練紀錄工具。FFMI、BMI 與訓練數據僅供參考，不構成醫療建議。應用程式內的鑰匙、裝備與等級無現金價值，並受伺服器公平性驗證規範。</p><p><a href=\"mailto:hancremain@gmail.com\">hancremain@gmail.com</a></p></div>\n    ","zh-Hans":"\n      <span class=\"pill\">生效日期: 2026-12-28</span>\n      <h1>服务条款</h1>\n      <div class=\"card\"><p>本应用为个人训练记录工具。FFMI、BMI 及训练数据仅供参考，不构成医疗建议。应用内的钥匙、装备与等级无现金价值，并受服务器校验规则约束。</p><p><a href=\"mailto:hancremain@gmail.com\">hancremain@gmail.com</a></p></div>\n    ","es":"\n      <span class=\"pill\">Vigente desde: 2026-12-28</span>\n      <h1>Términos de servicio</h1>\n      <div class=\"card\"><p>Reps Remain es una herramienta personal de seguimiento deportivo. El FFMI, IMC y las métricas son solo orientativas y no sustituyen consejo médico. Las llaves, equipos y niveles son recompensas virtuales sin valor monetario.</p><p><a href=\"mailto:hancremain@gmail.com\">hancremain@gmail.com</a></p></div>\n    ","pt":"\n      <span class=\"pill\">Vigência: 2026-12-28</span>\n      <h1>Termos de Uso</h1>\n      <div class=\"card\"><p>Reps Remain é um aplicativo pessoal de registro de treinos. FFMI, IMC e estatísticas são apenas referência e não substituem orientação médica. Chaves, equipamentos e níveis são recompensas virtuais sem valor monetário.</p><p><a href=\"mailto:hancremain@gmail.com\">hancremain@gmail.com</a></p></div>\n    ","de":"\n      <span class=\"pill\">Gültig ab: 2026-12-28</span>\n      <h1>Nutzungsbedingungen</h1>\n      <div class=\"card\"><p>Reps Remain ist ein persönlicher Trainings-Tracker. FFMI, BMI und Kennzahlen dienen nur der Orientierung und ersetzen keinen ärztlichen Rat. Schlüssel, Ausrüstung und Level sind virtuelle Fortschrittselemente ohne Geldwert.</p><p><a href=\"mailto:hancremain@gmail.com\">hancremain@gmail.com</a></p></div>\n    ","fr":"\n      <span class=\"pill\">En vigueur le: 2026-12-28</span>\n      <h1>Conditions d’utilisation</h1>\n      <div class=\"card\"><p>Reps Remain est un outil personnel de suivi sportif. Les indices FFMI, IMC et statistiques sont indicatifs et ne remplacent pas un avis médical. Clés, équipements et niveaux sont des récompenses virtuelles sans valeur monétaire.</p><p><a href=\"mailto:hancremain@gmail.com\">hancremain@gmail.com</a></p></div>\n    ","it":"\n      <span class=\"pill\">In vigore dal: 2026-12-28</span>\n      <h1>Termini di servizio</h1>\n      <div class=\"card\"><p>Reps Remain è uno strumento personale di monitoraggio degli allenamenti. FFMI, BMI e statistiche sono solo indicativi e non sostituiscono un parere medico. Chiavi, attrezzature e livelli sono ricompense virtuali senza valore monetario.</p><p><a href=\"mailto:hancremain@gmail.com\">hancremain@gmail.com</a></p></div>\n    ","id":"\n      <span class=\"pill\">Berlaku sejak: 2026-12-28</span>\n      <h1>Ketentuan Layanan</h1>\n      <div class=\"card\"><p>Reps Remain adalah alat pencatat latihan pribadi. FFMI, BMI, dan statistik hanya sebagai referensi umum dan bukan saran medis. Kunci, peralatan, dan level adalah progres virtual tanpa nilai uang.</p><p><a href=\"mailto:hancremain@gmail.com\">hancremain@gmail.com</a></p></div>\n    "},"effectiveDate":"2026-12-28","supportEmail":"hancremain@gmail.com"};
+    const SUPPORTED = new Set(DATA.locales.map(l => l.code));
+    function detectLocale() {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q && SUPPORTED.has(q)) return q;
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('ko')) return 'ko';
+      if (nav.startsWith('ja')) return 'ja';
+      if (nav.startsWith('zh-tw') || nav.startsWith('zh-hk') || nav.startsWith('zh-hant')) return 'zh-Hant';
+      if (nav.startsWith('zh')) return 'zh-Hans';
+      if (nav.startsWith('es')) return 'es';
+      if (nav.startsWith('pt')) return 'pt';
+      if (nav.startsWith('de')) return 'de';
+      if (nav.startsWith('fr')) return 'fr';
+      if (nav.startsWith('it')) return 'it';
+      if (nav.startsWith('id') || nav.startsWith('in')) return 'id';
+      return 'en';
+    }
+    function render(code) {
+      const locale = SUPPORTED.has(code) ? code : 'en';
+      const meta = DATA.locales.find(l => l.code === locale) || DATA.locales[1];
+      document.documentElement.lang = locale;
+      document.title = (DATA.titles[locale] || DATA.titles.en) + ' — ' + meta.brand;
+      document.getElementById('brand').textContent = meta.brand;
+      document.getElementById('footerBrand').textContent = meta.brand + ' · ' + DATA.supportEmail;
+      document.getElementById('langSelect').value = locale;
+      document.getElementById('app').innerHTML = DATA.content[locale] || DATA.content.en;
+    }
+    document.getElementById('langSelect').addEventListener('change', e => {
+      const next = e.target.value;
+      const url = new URL(location.href);
+      url.searchParams.set('lang', next);
+      history.replaceState(null, '', url.toString());
+      render(next);
+    });
+    render(detectLocale());
+  </script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Download — Reps Remain</title>
+  <meta name="description" content="Log real workouts and build your own pixel Mini-Gym. Work out together with friends on Reps Remain." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Reps Remain — Workout Log &amp; Mini-Gym" />
+  <meta property="og:description" content="Log real workouts, build your pixel Mini-Gym, and cheer on friends." />
+  <meta property="og:url" content="https://reps-remain.github.io/download" />
+  <meta property="og:image" content="https://reps-remain.github.io/icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Reps Remain — Workout Log &amp; Mini-Gym" />
+  <meta name="twitter:description" content="Log real workouts, build your pixel Mini-Gym, and cheer on friends." />
+  <meta name="twitter:image" content="https://reps-remain.github.io/icon.png" />
+  <link rel="icon" type="image/png" href="../icon.png" />
+  <style>
+:root {
+  --bg: #0f1916;
+  --panel: #16241f;
+  --panel-alt: #1d2f29;
+  --border: #2a4239;
+  --text: #eef4ef;
+  --muted: #9eb3a8;
+  --accent: #9de8ba;
+  --accent-strong: #174b37;
+  --gold: #f5be3a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", sans-serif;
+  background: radial-gradient(circle at top center, #183027 0%, var(--bg) 56%);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 560px; margin: 0 auto; padding: 28px 20px 64px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+.brand { font-size: 16px; font-weight: 800; color: var(--accent); text-decoration: none; letter-spacing: -0.2px; }
+select { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.hero {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px 24px 28px;
+  text-align: center;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
+}
+.app-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  border: 1px solid rgba(157, 232, 186, 0.25);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  display: block;
+  margin: 0 auto 18px;
+}
+.pill {
+  display: inline-block;
+  background: rgba(157, 232, 186, 0.14);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+h1 { font-size: 26px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -0.4px; }
+.subtitle { margin: 0 0 24px; color: var(--muted); font-size: 15px; }
+.status-box {
+  background: rgba(245, 190, 58, 0.1);
+  border: 1px solid rgba(245, 190, 58, 0.35);
+  color: #fce2a6;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+.actions { display: flex; flex-direction: column; gap: 11px; }
+.store-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 15.5px;
+  transition: transform 0.12s, background 0.15s, border-color 0.15s;
+}
+.store-btn:active { transform: scale(0.985); }
+.store-btn.primary {
+  background: var(--accent);
+  color: #0e261d;
+  border: 1px solid var(--accent);
+}
+.store-btn.primary:hover { background: #b4f0cb; }
+.store-btn.secondary {
+  background: var(--panel-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.store-btn.secondary:hover { border-color: var(--accent); }
+.store-btn.soon {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  cursor: default;
+  pointer-events: none;
+}
+.badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(157, 232, 186, 0.14);
+  color: var(--accent);
+}
+.store-btn.soon .badge {
+  background: rgba(245, 190, 58, 0.15);
+  color: var(--gold);
+}
+.tip {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+footer {
+  margin-top: 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" id="brand" href="../index.html">Reps Remain</a>
+      <select id="langSelect" aria-label="Language">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="zh-Hant">繁體中文</option>
+        <option value="zh-Hans">简体中文</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="it">Italiano</option>
+        <option value="id">Bahasa Indonesia</option>
+      </select>
+    </header>
+
+    <main class="hero" id="app"></main>
+
+    <footer>
+      <a href="../index.html">Support</a> ·
+      <a href="../privacy.html">Privacy</a> ·
+      <a href="../terms.html">Terms</a> ·
+      <a href="../delete-account.html">Account Deletion</a>
+    </footer>
+  </div>
+
+  <script>
+    // Store release configuration:
+    // Flip iosLive / androidLive to true as soon as each store listing is publicly live.
+    // While false (during pre-launch review), visitors see a clean status card with zero 404 redirects.
+    const STORE_CONFIG = {
+      iosUrl: 'https://apps.apple.com/app/id6853336007',
+      androidUrl: 'https://play.google.com/store/apps/details?id=com.reproom.workout',
+      iosLive: false,
+      androidLive: false,
+    };
+
+    const COPY = {
+      ko: {
+        brand: '운동은 남는다 (Reps Remain)',
+        pill: '운동 기록 & 픽셀 미니짐',
+        title: '운동은 남는다에서 같이 운동해요!',
+        sub: '매일 운동을 기록하고 나만의 픽셀 미니짐을 꾸며 보세요. 친구 미니짐에 놀러 가고 루틴도 함께 나눌 수 있어요.',
+        redirecting: '스토어로 이동하고 있어요… 자동으로 열리지 않으면 아래 버튼을 눌러 주세요.',
+        launchingSoon: '곧 App Store와 Google Play에 정식 출시됩니다!',
+        iosBtn: 'App Store에서 다운로드',
+        androidBtn: 'Google Play에서 다운로드',
+        soonBadge: '출시 준비 중',
+        tip: '앱을 설치한 뒤 미니짐 → 친구에서 친구의 닉네임을 검색해 추가해 보세요.',
+      },
+      en: {
+        brand: 'Reps Remain',
+        pill: 'Workout Log & Pixel Mini-Gym',
+        title: 'Work out together on Reps Remain!',
+        sub: 'Track your real workouts, grow your own pixel Mini-Gym, visit friends, and share routines.',
+        redirecting: 'Opening the store… If it does not open automatically, tap a button below.',
+        launchingSoon: 'Launching soon on the App Store and Google Play!',
+        iosBtn: 'Download on the App Store',
+        androidBtn: 'Get it on Google Play',
+        soonBadge: 'Coming Soon',
+        tip: 'After installing, open Mini-Gym → Friends and search your friend’s nickname to connect.',
+      },
+      ja: {
+        brand: '筋トレは残る (Reps Remain)',
+        pill: '筋トレ記録 & ピクセルミニジム',
+        title: '筋トレは残るで一緒にトレーニングしよう！',
+        sub: '毎日の筋トレを記録して、自分だけのピクセルミニジムを作ろう。フレンドのジム訪問やメニュー共有もできます。',
+        redirecting: 'ストアへ移動しています… 自動で開かない場合は下のボタンをタップしてください。',
+        launchingSoon: 'App Store・Google Playにてまもなく正式リリース予定です！',
+        iosBtn: 'App Storeでダウンロード',
+        androidBtn: 'Google Playで手に入れよう',
+        soonBadge: '準備中',
+        tip: 'インストール後、ミニジム → フレンドからニックネームを検索して追加してください。',
+      },
+      'zh-Hant': {
+        brand: '訓練會留下 (Reps Remain)',
+        pill: '健身紀錄 & 像素迷你健身房',
+        title: '一起在訓練會留下運動吧！',
+        sub: '記錄每一次真實訓練，打造專屬像素迷你健身房，並與好友互相拜訪與分享課表。',
+        redirecting: '正在前往商店… 若未自動開啟，請點擊下方按鈕。',
+        launchingSoon: '即將在 App Store 與 Google Play 正式上線！',
+        iosBtn: '前往 App Store 下載',
+        androidBtn: '前往 Google Play 下載',
+        soonBadge: '即將推出',
+        tip: '安裝後，前往迷你健身房 → 好友搜尋好友暱稱即可加入。',
+      },
+      'zh-Hans': {
+        brand: '训练会留下 (Reps Remain)',
+        pill: '健身记录 & 像素迷你健身房',
+        title: '一起在训练会留下运动吧！',
+        sub: '记录每一次真实训练，打造专属像素迷你健身房，并与好友互相拜访和分享训练计划。',
+        redirecting: '正在跳转应用商店… 如未自动打开，请点击下方按钮。',
+        launchingSoon: '即将在 App Store 和 Google Play 正式上线！',
+        iosBtn: '前往 App Store 下载',
+        androidBtn: '前往 Google Play 下载',
+        soonBadge: '即将推出',
+        tip: '安装后，进入迷你健身房 → 好友搜索好友昵称即可添加。',
+      },
+      es: {
+        brand: 'Reps Remain',
+        pill: 'Registro de entrenamiento & Mini-Gym',
+        title: '¡Entrenemos juntos en Reps Remain!',
+        sub: 'Registra tus entrenamientos, construye tu Mini-Gym pixelado y comparte rutinas con amigos.',
+        redirecting: 'Abriendo la tienda… Si no se abre automáticamente, toca un botón abajo.',
+        launchingSoon: '¡Muy pronto disponible en App Store y Google Play!',
+        iosBtn: 'Descargar en App Store',
+        androidBtn: 'Disponible en Google Play',
+        soonBadge: 'Próximamente',
+        tip: 'Después de instalar, ve a Mini-Gym → Amigos y busca el apodo de tu amigo.',
+      },
+      pt: {
+        brand: 'Reps Remain',
+        pill: 'Registro de treino & Mini-Gym',
+        title: 'Treine junto no Reps Remain!',
+        sub: 'Registre seus treinos, monte sua Mini-Gym em pixel art e compartilhe rotinas com amigos.',
+        redirecting: 'Abrindo a loja… Se não abrir automaticamente, toque em um botão abaixo.',
+        launchingSoon: 'Em breve na App Store e no Google Play!',
+        iosBtn: 'Baixar na App Store',
+        androidBtn: 'Baixar no Google Play',
+        soonBadge: 'Em breve',
+        tip: 'Após instalar, abra Mini-Gym → Amigos e pesquise o apelido do seu amigo.',
+      },
+      de: {
+        brand: 'Reps Remain',
+        pill: 'Trainingslog & Pixel-Mini-Gym',
+        title: 'Trainiere gemeinsam in Reps Remain!',
+        sub: 'Halte deine Workouts fest, gestalte dein Pixel-Mini-Gym und teile Trainingspläne mit Freunden.',
+        redirecting: 'Store wird geöffnet… Falls nichts passiert, tippe unten auf einen Button.',
+        launchingSoon: 'Bald im App Store und bei Google Play verfügbar!',
+        iosBtn: 'Im App Store laden',
+        androidBtn: 'Bei Google Play laden',
+        soonBadge: 'Bald verfügbar',
+        tip: 'Öffne nach der Installation Mini-Gym → Freunde und suche den Spitznamen deines Freundes.',
+      },
+      fr: {
+        brand: 'Reps Remain',
+        pill: 'Suivi sportif & Mini-Gym pixel',
+        title: 'Entraînons-nous ensemble sur Reps Remain !',
+        sub: 'Enregistre tes séances, construis ton Mini-Gym en pixel art et partage tes programmes avec tes amis.',
+        redirecting: 'Ouverture de la boutique… Si rien ne se passe, appuie sur un bouton ci-dessous.',
+        launchingSoon: 'Bientôt disponible sur l’App Store et Google Play !',
+        iosBtn: 'Télécharger dans l’App Store',
+        androidBtn: 'Disponible sur Google Play',
+        soonBadge: 'Bientôt',
+        tip: 'Après l’installation, ouvre Mini-Gym → Amis et recherche le pseudo de ton ami.',
+      },
+      it: {
+        brand: 'Reps Remain',
+        pill: 'Diario allenamenti & Mini-Gym pixel',
+        title: 'Alleniamoci insieme su Reps Remain!',
+        sub: 'Registra i tuoi allenamenti, crea la tua Mini-Gym in pixel art e condividi le schede con gli amici.',
+        redirecting: 'Apertura dello store… Se non si apre automaticamente, tocca un pulsante qui sotto.',
+        launchingSoon: 'Presto disponibile su App Store e Google Play!',
+        iosBtn: 'Scarica su App Store',
+        androidBtn: 'Disponibile su Google Play',
+        soonBadge: 'In arrivo',
+        tip: 'Dopo l’installazione, vai su Mini-Gym → Amici e cerca il nickname del tuo amico.',
+      },
+      id: {
+        brand: 'Reps Remain',
+        pill: 'Catatan Latihan & Mini-Gym Piksel',
+        title: 'Ayo latihan bareng di Reps Remain!',
+        sub: 'Catat latihanmu, bangun Mini-Gym piksel milikmu, kunjungi teman, dan bagikan rutinitas latihan.',
+        redirecting: 'Membuka toko aplikasi… Jika tidak terbuka otomatis, ketuk tombol di bawah.',
+        launchingSoon: 'Segera hadir di App Store dan Google Play!',
+        iosBtn: 'Unduh di App Store',
+        androidBtn: 'Dapatkan di Google Play',
+        soonBadge: 'Segera Hadir',
+        tip: 'Setelah menginstal, buka Mini-Gym → Teman dan cari nama panggilan temanmu.',
+      },
+    };
+
+    const SUPPORTED = new Set(Object.keys(COPY));
+    function detectLocale() {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q && SUPPORTED.has(q)) return q;
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('ko')) return 'ko';
+      if (nav.startsWith('ja')) return 'ja';
+      if (nav.startsWith('zh-tw') || nav.startsWith('zh-hk') || nav.startsWith('zh-hant')) return 'zh-Hant';
+      if (nav.startsWith('zh')) return 'zh-Hans';
+      if (nav.startsWith('es')) return 'es';
+      if (nav.startsWith('pt')) return 'pt';
+      if (nav.startsWith('de')) return 'de';
+      if (nav.startsWith('fr')) return 'fr';
+      if (nav.startsWith('it')) return 'it';
+      if (nav.startsWith('id') || nav.startsWith('in')) return 'id';
+      return 'en';
+    }
+
+    function detectPlatform() {
+      const ua = navigator.userAgent || '';
+      if (/android/i.test(ua)) return 'android';
+      if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+      return 'desktop';
+    }
+
+    const platform = detectPlatform();
+    const shouldAutoRedirect =
+      (platform === 'ios' && STORE_CONFIG.iosLive) ||
+      (platform === 'android' && STORE_CONFIG.androidLive);
+
+    function render(code) {
+      const locale = SUPPORTED.has(code) ? code : 'en';
+      const c = COPY[locale] || COPY.en;
+      document.documentElement.lang = locale;
+      document.title = c.brand;
+      document.getElementById('brand').textContent = c.brand;
+      document.getElementById('langSelect').value = locale;
+
+      const iosBtn = STORE_CONFIG.iosLive
+        ? `<a class="store-btn ${platform === 'ios' ? 'primary' : 'secondary'}" href="${STORE_CONFIG.iosUrl}">🍎 ${c.iosBtn}</a>`
+        : `<span class="store-btn soon">🍎 ${c.iosBtn} <span class="badge">${c.soonBadge}</span></span>`;
+      const androidBtn = STORE_CONFIG.androidLive
+        ? `<a class="store-btn ${platform === 'android' ? 'primary' : 'secondary'}" href="${STORE_CONFIG.androidUrl}">🤖 ${c.androidBtn}</a>`
+        : `<span class="store-btn soon">🤖 ${c.androidBtn} <span class="badge">${c.soonBadge}</span></span>`;
+
+      const buttonsHtml = platform === 'android' ? androidBtn + iosBtn : iosBtn + androidBtn;
+      const statusHtml = shouldAutoRedirect
+        ? `<div class="status-box">${c.redirecting}</div>`
+        : (!STORE_CONFIG.iosLive && !STORE_CONFIG.androidLive
+            ? `<div class="status-box">${c.launchingSoon}</div>`
+            : '');
+
+      document.getElementById('app').innerHTML = `
+        <img class="app-icon" src="../icon.png" alt="Reps Remain" width="88" height="88" />
+        <span class="pill">${c.pill}</span>
+        <h1>${c.title}</h1>
+        <p class="subtitle">${c.sub}</p>
+        ${statusHtml}
+        <div class="actions">${buttonsHtml}</div>
+        <p class="tip">${c.tip}</p>
+      `;
+    }
+
+    document.getElementById('langSelect').addEventListener('change', e => {
+      const next = e.target.value;
+      const url = new URL(location.href);
+      url.searchParams.set('lang', next);
+      history.replaceState(null, '', url.toString());
+      render(next);
+    });
+
+    render(detectLocale());
+
+    if (shouldAutoRedirect) {
+      const target = platform === 'ios' ? STORE_CONFIG.iosUrl : STORE_CONFIG.androidUrl;
+      setTimeout(() => { window.location.replace(target); }, 180);
+    }
+  </script>
+</body>
+</html>
